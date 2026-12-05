@@ -1,435 +1,80 @@
-/* /lite/lite.css — Windows 95 / IE3 外观，零图片零字体请求 */
-
-:root {
-  --face: #c0c0c0;
-  --hi: #ffffff;
-  --lt: #dfdfdf;
-  --sh: #808080;
-  --dk: #000000;
-  --navy: #000080;
-  --link: #0000ee;
-  --vis: #551a8b;
-}
-
-* { box-sizing: border-box; }
-
-html { -webkit-text-size-adjust: 100%; }
+/* /lite/ —— 1996 年那种网页：宋体、蓝链接、横线，没有图片和脚本。
+   只用 CSS2.1 级别的写法（float 排版、无 flex/gap/box-sizing），
+   老 IE（6 及以后）与现代浏览器走同一套规则。 */
 
 body {
-  margin: 0;
-  padding: 0 0 22px;
-  background: var(--face);
-  color: #000;
-  font: 12px/1.55 "SimSun", "宋体", "Songti SC", "STSong", serif;
-}
-
-::selection { background: var(--navy); color: #fff; }
-
-a { color: var(--link); }
-a:visited { color: var(--vis); }
-
-/* ---------- 标题栏 ---------- */
-.tb {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 21px;
-  padding: 0 2px 0 4px;
-  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
-  color: #fff;
-}
-.tb .tt {
-  flex: 1 1 auto;
-  font-weight: 700;
-  font-size: 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tb .ctl { display: flex; gap: 2px; flex: 0 0 auto; }
-.tb .ctl b {
-  width: 17px;
-  height: 15px;
-  display: grid;
-  place-items: center;
-  background: var(--face);
-  color: #000;
-  font: 700 11px/1 Tahoma, sans-serif;
-  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff,
-              inset -2px -2px var(--sh), inset 2px 2px var(--lt);
-}
-
-/* ---------- 菜单栏 ---------- */
-.mb { display: flex; padding: 1px 2px; }
-.mb span { padding: 1px 8px; }
-.mb span:hover { background: var(--navy); color: #fff; }
-
-/* ---------- 工具栏 ---------- */
-.tbar {
-  display: flex;
-  align-items: center;
-  gap: 1px;
-  padding: 2px 3px;
-  border-top: 1px solid var(--hi);
-  border-bottom: 1px solid var(--sh);
-}
-.tb1 {
-  padding: 3px 7px;
-  font-size: 11px;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-.tb1:hover { border-color: var(--hi) var(--sh) var(--sh) var(--hi); }
-.tb1.dim { color: var(--sh); text-shadow: 1px 1px 0 var(--hi); }
-.sep {
-  width: 2px;
-  height: 18px;
-  margin: 0 3px;
-  border-left: 1px solid var(--sh);
-  border-right: 1px solid var(--hi);
-}
-.ie {
-  width: 22px;
-  height: 22px;
-  margin-left: auto;
-  background: #0a246a;
-  color: #fff;
-  font: italic 700 16px/22px Georgia, "Times New Roman", serif;
-  text-align: center;
-}
-
-/* ---------- 地址栏 ---------- */
-.ab {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 3px 3px;
-  border-bottom: 1px solid var(--sh);
-}
-.ab label { font-size: 11px; flex: 0 0 auto; }
-.ab .field {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 19px;
-  padding: 0 4px;
+  max-width: 54em;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
   background: #fff;
-  line-height: 19px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: inset 1px 1px var(--sh), inset -1px -1px var(--hi),
-              inset 2px 2px #0a0a0a, inset -2px -2px var(--lt);
-}
-.ab .go, .ab .lk {
-  flex: 0 0 auto;
-  padding: 2px 9px;
-  font-size: 11px;
-  background: var(--face);
-  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff,
-              inset -2px -2px var(--sh), inset 2px 2px var(--lt);
-}
-
-/* ---------- 客户区 ---------- */
-.page {
-  min-height: 72vh;
-  border-top: 2px solid var(--sh);
-}
-.wrap { max-width: 940px; margin: 0 auto; padding: 0 12px; }
-
-/* ---------- 报头 ---------- */
-.mast {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 0 2px;
-}
-.mast .ml, .mast .mr {
-  flex: 1 1 0;
-  display: flex;
-  gap: 10px;
-  font-size: 12px;
-}
-.mast .mr { justify-content: flex-end; }
-.logo {
-  flex: 0 0 auto;
-  margin: 0;
-  font: 700 33px/1 "SimSun", "宋体", "Songti SC", serif;
-  letter-spacing: 3px;
-  color: #c00000;
-  text-shadow: 1px 1px 0 #fff;
-}
-.tag {
-  margin: 4px 0 0;
-  font-size: 11px;
-  color: #333;
-  text-align: center;
-}
-
-/* ---------- 搜索行 ---------- */
-.srow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 10px 0 0;
-  flex-wrap: wrap;
-}
-.sf { display: flex; align-items: center; gap: 4px; }
-#q {
-  width: 210px;
-  max-width: 56vw;
-  height: 20px;
-  padding: 0 4px;
-  border: 0;
-  background: #fff;
-  font: 12px "SimSun", "宋体", serif;
-  box-shadow: inset 1px 1px var(--sh), inset -1px -1px var(--hi),
-              inset 2px 2px #0a0a0a, inset -2px -2px var(--lt);
-}
-button {
-  min-height: 20px;
-  padding: 1px 12px;
-  border: 0;
-  background: var(--face);
   color: #000;
-  font: 12px "SimSun", "宋体", serif;
-  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff,
-              inset -2px -2px var(--sh), inset 2px 2px var(--lt);
-}
-button:active {
-  box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff,
-              inset 2px 2px var(--sh), inset -2px -2px var(--lt);
-  padding: 2px 11px 0 13px;
-}
-button:disabled { color: var(--sh); text-shadow: 1px 1px 0 var(--hi); }
-.adv { font-size: 11px; }
-
-/* ---------- 促销条 ---------- */
-.promo {
-  margin: 10px 0;
-  padding: 7px 10px;
-  background: #fff;
-  border: 1px solid #000;
-  text-align: center;
-}
-.promo a { font-size: 13px; font-weight: 700; }
-.promo .sub {
-  display: block;
-  margin-top: 1px;
-  font-size: 11px;
-  font-weight: 400;
-  color: #444;
+  font: 16px/1.75 "SimSun", "宋体", "Songti SC", "STSong", serif;
 }
 
-/* ---------- 分类目录 ---------- */
-.dir {
-  margin: 10px 0;
-  padding: 4px 0;
-  border-top: 1px solid var(--sh);
-  border-bottom: 1px solid var(--hi);
-  line-height: 2;
-}
-.dir b { font-weight: 700; }
-.dir a { white-space: nowrap; }
+a { color: #00e; }
+a:visited { color: #551a8b; }
 
-/* ---------- 盒子 ---------- */
-.boxes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 10px 0;
-}
-.box { background: #fff; border: 1px solid #000; }
-.bh {
-  padding: 2px 6px;
-  background: var(--face);
-  border-bottom: 1px solid var(--sh);
-  font-weight: 700;
-}
-.bb { padding: 6px 8px; }
+hr { height: 1px; border: 0; margin: 14px 0; background: #999; color: #999; overflow: hidden; }
 
-ul.list { list-style: none; margin: 0; padding: 0; }
-ul.list li {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 2px 0;
-  border-bottom: 1px dotted #a0a0a0;
-}
-ul.list li:last-child { border-bottom: 0; }
-ul.list li a { flex: 1 1 auto; text-decoration: none; }
-ul.list li a:hover { text-decoration: underline; }
-ul.list .d {
-  flex: 0 0 auto;
-  font-size: 10px;
-  color: #666;
-  font-variant-numeric: tabular-nums;
-}
-h2.yr {
-  margin: 8px 0 2px;
-  padding-bottom: 1px;
-  font-size: 11px;
-  color: #555;
-  border-bottom: 1px solid #ccc;
-}
-h2.yr:first-child { margin-top: 0; }
+h1 { font-size: 26px; line-height: 1.3; margin: 0 0 6px; }
+h2 { font-size: 17px; margin: 24px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #000; }
+h3 { font-size: 14px; margin: 14px 0 4px; color: #666; }
 
-.stat { margin: 0; line-height: 2; }
-.stat b { color: #c00000; }
+.site { margin: 0 0 2px; letter-spacing: 2px; }
+.site a { color: #c00; text-decoration: none; }
+.tag { margin: 0 0 10px; font-size: 14px; color: #444; }
+.nv { margin: 0 0 8px; font-size: 14px; }
 
-/* ---------- 文章 ---------- */
-.crumb { margin: 8px 0; font-size: 11px; }
-.box.art { margin: 0 0 6px; }
-.art .bb { padding: 10px 14px 14px; }
-.art h1 {
-  margin: 0 0 3px;
-  font: 700 21px/1.45 "SimSun", "宋体", "Songti SC", serif;
-}
-.meta {
-  margin: 0 0 10px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid #d0d0d0;
-  font-size: 11px;
-  color: #555;
-}
+.promo { margin: 14px 0; padding: 8px 10px; border: 1px solid #000; text-align: center; font-size: 15px; }
+.promo span { display: block; margin-top: 2px; font-size: 12px; color: #666; }
 
-.infobar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin: 0 0 12px;
-  padding: 4px 7px;
-  background: #ffffe1;
-  border: 1px solid #c8c070;
-  font-size: 11px;
-}
-.infobar b {
-  width: 15px;
-  height: 15px;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  background: #e8c000;
-  color: #000;
-  font-size: 10px;
-  border: 1px solid #a08000;
-}
+.dir { margin: 12px 0; font-size: 14px; }
 
-.body { font-size: 15px; line-height: 1.95; color: #111; }
+.s { margin: 12px 0; }
+.s input { width: 14em; padding: 2px 4px; border: 1px solid #666; background: #fff;
+  font: 14px "SimSun", "宋体", serif; }
+.s button { margin-left: 4px; padding: 2px 10px; border: 1px solid #666; background: #eee;
+  font: 14px "SimSun", "宋体", serif; cursor: pointer; }
+
+/* 列表：日期靠右用 float，不用 flex */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { padding: 2px 0; border-bottom: 1px dotted #ccc; font-size: 15px; }
+.list li .d { float: right; color: #888; font-size: 12px; }
+.list li a { text-decoration: none; }
+.list li a:hover { text-decoration: underline; }
+
+.crumb { margin: 0 0 12px; font-size: 13px; }
+.meta { margin: 0 0 10px; font-size: 13px; color: #666; }
+.imgs { margin: 14px 0; padding: 6px 10px; border: 1px dotted #999; background: #fffbe8; font-size: 14px; }
+
+.body { font-size: 16px; line-height: 1.95; word-wrap: break-word; }
 .body p { margin: 0 0 1em; }
-.body h1, .body h2, .body h3 { font-family: inherit; line-height: 1.5; }
-.body h1 { font-size: 19px; margin: 24px 0 8px; }
-.body h2 {
-  font-size: 17px;
-  margin: 22px 0 8px;
-  padding-bottom: 2px;
-  border-bottom: 1px solid #ccc;
-}
-.body h3 { font-size: 15px; margin: 18px 0 6px; }
-.body a { text-decoration: underline; }
-.body ul, .body ol { margin: 0 0 1em; padding-left: 1.6em; }
-.body li { margin: 0 0 0.35em; }
-.body blockquote {
-  margin: 14px 0;
-  padding: 2px 0 2px 12px;
-  border-left: 3px solid var(--sh);
-  color: #333;
-}
-.body pre {
-  margin: 0 0 1em;
-  padding: 7px 9px;
-  overflow-x: auto;
-  background: #fbfbfb;
-  border: 1px solid #b0b0b0;
-  font: 12px/1.55 Consolas, "Courier New", monospace;
-}
-.body code {
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 0.88em;
-}
-.body pre code { font-size: inherit; }
-.body table {
-  width: 100%;
-  margin: 0 0 1em;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-.body th, .body td { border: 1px solid #a0a0a0; padding: 4px 6px; }
-.body th { background: var(--face); }
-.body hr { border: 0; border-top: 1px solid #b0b0b0; margin: 20px 0; }
-.body img { max-width: 100%; height: auto; }
+.body img { display: block; max-width: 100%; height: auto; margin: 10px 0; }
+.body a.im { padding: 0 2px; border-bottom: 1px dashed #999; text-decoration: none; }
+.body blockquote { margin: 1em 0; padding: 0 12px; border-left: 3px solid #ccc; color: #555; }
+.body pre { margin: 1em 0; padding: 8px 10px; overflow: auto; background: #f5f5f5; border: 1px solid #ccc;
+  font: 13px/1.6 Consolas, "Courier New", monospace; }
+.body code { font-family: Consolas, "Courier New", monospace; font-size: 14px; }
+.body pre code { font-size: 13px; }
+.body table { border-collapse: collapse; margin: 1em 0; }
+.body th, .body td { border: 1px solid #999; padding: 3px 8px; }
+.body ul, .body ol { padding-left: 1.4em; margin: 0 0 1em; }
+.body h1, .body h2, .body h3, .body h4 { margin: 1.4em 0 .5em; }
 
-.im {
-  display: inline-block;
-  margin: 1px 0;
-  padding: 0 5px;
-  background: #efefef;
-  border: 1px dashed var(--sh);
-  color: #333;
-  font-size: 11px;
-  text-decoration: none;
-  white-space: nowrap;
-}
+/* 上下篇：两个 float 各占 48%，末尾一个清浮动块 */
+.pager { margin: 30px 0 0; font-size: 14px; overflow: hidden; }
+.pager a { display: block; width: 48%; }
+.pager .pv { float: left; }
+.pager .nx { float: right; text-align: right; }
+.pager .clr { display: block; clear: both; height: 0; line-height: 0; font-size: 0; overflow: hidden; }
 
+.ft { margin: 18px 0 0; font-size: 12px; color: #777; }
 
-/* ---------- 上下篇 ---------- */
-.pager {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  margin: 18px 0 0;
-  padding-top: 8px;
-  border-top: 1px solid #d0d0d0;
-  font-size: 11px;
-  line-height: 1.7;
-}
-.pager a { max-width: 48%; }
-.pager a:last-child { text-align: right; margin-left: auto; }
-
-/* ---------- 状态栏 ---------- */
-.sb {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 20px;
-  padding: 0 2px;
-  background: var(--face);
-  border-top: 1px solid var(--hi);
-  font-size: 11px;
-}
-.sb span {
-  height: 16px;
-  line-height: 16px;
-  padding: 0 6px;
-  box-shadow: inset 1px 1px var(--sh), inset -1px -1px var(--hi),
-              inset 2px 2px #0a0a0a, inset -2px -2px var(--lt);
-}
-.sb .p1 { flex: 0 0 auto; }
-.sb .p2 { flex: 1 1 auto; }
-.sb .p3 { flex: 0 0 auto; }
-
-/* ---------- 窄屏 ---------- */
-@media (max-width: 640px) {
-  .pager { flex-direction: column; }
-  .pager a { max-width: 100%; text-align: left; }
-  .pager a:last-child { text-align: left; margin-left: 0; }
-  .mb, .tbar { display: none; }
-  .logo { font-size: 26px; letter-spacing: 2px; }
-  .mast .ml, .mast .mr { font-size: 11px; gap: 6px; }
-  .boxes { grid-template-columns: 1fr; }
-  .wrap { padding: 0 8px; }
-  .art .bb { padding: 8px 9px 12px; }
-  .body { font-size: 15px; line-height: 1.9; }
-  .promo a { font-size: 12px; }
-}
-
-@media (max-width: 380px) {
-  .logo { font-size: 22px; }
-  .mast .ml a:last-child, .mast .mr a:first-child { display: none; }
+/* 窄屏（老 IE 不认识 max-width 媒体查询，会忽略这一段，不影响桌面） */
+@media (max-width: 600px) {
+  body { padding: 12px 12px 32px; font-size: 15px; }
+  h1 { font-size: 22px; }
+  .pager .pv, .pager .nx { float: none; width: auto; text-align: left; margin-bottom: 6px; }
+  .list li { font-size: 14px; }
+  .s input { width: 11em; }
 }
