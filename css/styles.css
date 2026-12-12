@@ -460,6 +460,37 @@ svg {
   filter: drop-shadow(0 6px 20px rgba(6, 18, 13, 0.42));
 }
 
+/* Sub-page header (archive / category / tag / page) */
+.subpage-banner {
+  padding: 2.2rem 0 0.6rem;
+}
+
+.subpage-banner .back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.26rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.8rem;
+  color: var(--ink-body);
+  margin-bottom: 1rem;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.subpage-banner .back-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--accent-moss);
+  transform: translateX(-2px);
+}
+
+.subpage-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  color: var(--ink-title);
+}
+
 /* ==========================================================================
    3. Horizontal Author & Teahouse Identity Ribbon (Replaces Old Sidebar!)
    ========================================================================== */
@@ -1585,16 +1616,118 @@ svg {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Phone / tablet portrait (<= 760px)
+   -------------------------------------------------------------------------- */
 @media (max-width: 760px) {
   .desktop-nav {
     display: none;
   }
   .mobile-menu-btn {
     display: inline-flex;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
   }
   .nav-right {
+    gap: 0.5rem;
+  }
+
+  /* Announcement bar: give the close control a real tap target */
+  .top-notice-close {
+    width: 36px;
+    height: 36px;
+    margin-right: -0.5rem;
+  }
+  .tone-btn {
+    min-height: 40px;
+    padding-inline: 0.7rem;
+  }
+
+  /* Masthead: shorter banner so posts surface sooner on a phone */
+  .masthead-banner {
+    height: 180px;
+  }
+  .masthead-logo-wrap {
+    padding-block: 0.55rem 0.85rem;
+  }
+  .masthead-logo {
+    max-height: 132px;
+  }
+
+  /* Sub-page header: trim the dead space above the back link */
+  .subpage-banner {
+    padding-top: 1.2rem;
+  }
+  .subpage-banner .back-btn {
+    min-height: 36px;
+    margin-bottom: 0.8rem;
+  }
+
+  /* Identity ribbon */
+  .identity-ribbon-section {
+    padding-top: 0.9rem;
+    padding-bottom: 1.2rem;
+  }
+  .identity-ribbon {
+    padding: 0.9rem 1rem;
+    gap: 0.9rem;
+  }
+  .identity-right {
     gap: 0.55rem;
   }
+  .social-inline {
+    gap: 0.3rem;
+  }
+  .social-link {
+    padding: 0.72rem;
+  }
+  .social-link svg {
+    width: 17px;
+    height: 17px;
+  }
+  .ribbon-search {
+    padding: 0.5rem 0.95rem;
+  }
+  /* 16px keeps iOS Safari from auto-zooming the page on focus */
+  .ribbon-search input {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  /* Category pills: one swipeable row instead of 3-4 wrapped rows */
+  .toolbar-row {
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+    padding-bottom: 0.85rem;
+  }
+  .category-pills {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-snap-type: x proximity;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    padding-bottom: 0.2rem;
+  }
+  .category-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .cat-pill {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    min-height: 36px;
+    padding-inline: 0.95rem;
+  }
+  .hide-tech-toggle,
+  .view-tab {
+    min-height: 38px;
+  }
+
   .lead-post-card {
     grid-template-columns: 1fr;
     padding: 1.35rem;
@@ -1613,6 +1746,9 @@ svg {
     align-items: center;
     gap: 0.65rem;
   }
+  .journal-main-title {
+    font-size: 1.12rem;
+  }
   .library-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1622,12 +1758,16 @@ svg {
   }
   .footer-columns {
     grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.4rem;
   }
   .footer-bottom {
     padding-right: 0;
   }
 }
 
+/* --------------------------------------------------------------------------
+   Small phones (<= 540px)
+   -------------------------------------------------------------------------- */
 @media (max-width: 540px) {
   .top-notice-more {
     display: none;
@@ -1638,8 +1778,63 @@ svg {
   .ribbon-search input {
     width: 100%;
   }
-  .library-grid,
-  .footer-columns {
+  /* Gallery stays single-column on phones: the cover is the reward */
+  .library-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Footer: two link columns side by side, brand spans the row */
+  .site-footer {
+    padding-top: 2.2rem;
+    padding-bottom: 1.6rem;
+  }
+  .footer-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.7rem 1.1rem;
+  }
+  .footer-brand-col {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+  .footer-brand-logo-full {
+    max-width: 168px;
+    max-height: 96px;
+    object-position: center;
+  }
+  .footer-col h4 {
+    margin-bottom: 0.6rem;
+  }
+  .footer-col ul {
+    gap: 0;
+  }
+  .footer-col a {
+    display: inline-block;
+    padding-block: 0.32rem;
+    font-size: 0.82rem;
+  }
+  .philosophy-section {
+    margin-top: 1.7rem;
+    padding-top: 1.5rem;
+  }
+  .philosophy-quote {
+    font-size: 1.02rem;
+    line-height: 1.7;
+    margin-bottom: 0.9rem;
+  }
+  .footer-bottom {
+    margin-top: 1.5rem;
+    font-size: 0.74rem;
+  }
+  .footer-botanical-leaf {
+    width: 150px;
+    height: 150px;
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 380px) {
+  .view-tab,
+  .hide-tech-toggle {
+    padding-inline: 0.7rem;
   }
 }
