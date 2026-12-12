@@ -1,634 +1,457 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>友链 - 热汤茶馆</title>
-  <meta name="description" content="谨以此页记录下热汤的好朋友们">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="https://blog.hotsouprealm.top/images/favicon.ico">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
-  <meta name="generator" content="Hexo 7.3.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>友链 · 热汤茶馆</title>
+  <meta name="description" content="谨以此页记录下热汤的好朋友们" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+  <link rel="apple-touch-icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
   <style>
-    /* 设计语言取自 https://hotsouprealm.top/ 的 :root / .page / .hero / h2 / .site-footer */
-    :root {
-      --red: #c7201a;
-      --red-ink: #a3150f;
-      --ink: #24292e;
-      --ink-soft: #4f423c;
-      --muted: #6f625b;
-      --line: rgba(199, 32, 26, .2);
-      --line-soft: rgba(199, 32, 26, .12);
-      --paper: #ffffff;
-      --cream: #f8f4ef;
-      --footer: #fbf1ef;
-      --hero-red: #a52d35;
-      --hero-muted: #81756e;
-      --pol-paper: #fffaf5;
-      --pol-line: rgba(112, 92, 78, .16);
-      --pol-shadow: #e9ded5;
-      --pol-shadow-hover: #e6d9ce;
-      --sans: "Helvetica Neue", "PingFang SC", "Source Han Sans", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
-      --serif: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif;
-      --kai: "LXGW WenKai", "霞鹜文楷", "KaiTi", "STKaiti", "Kaiti SC", serif;
-      --mono: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    .friends-main {
+      padding-top: 2.5rem;
+      padding-bottom: 4.5rem;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      background: var(--paper);
-      scroll-behavior: smooth;
+    .friends-shell {
+      width: min(960px, calc(100% - 2.5rem));
+      margin-inline: auto;
     }
 
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.8;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+    .friends-hero {
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-card);
     }
 
-    ::selection { background: var(--red); color: #fff; }
-
-    img { max-width: 100%; }
-
-    a {
-      color: var(--red-ink);
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(199, 32, 26, .5);
-    }
-
-    a:hover { color: var(--red); border-bottom-style: solid; }
-
-    .page {
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      padding-left: 15px;
-      padding-right: 15px;
-    }
-
-    /* ===== 顶栏 ===== */
-    .topbar {
-      background: var(--paper);
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .topbar .page {
-      display: flex;
+    .back-btn {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 15px;
-      padding-bottom: 15px;
+      gap: 0.4rem;
+      padding: 0.28rem 0.8rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 0.8rem;
+      color: var(--ink-body);
+      margin-bottom: 1.35rem;
+      transition: all 0.2s ease;
     }
 
-    .brand {
-      color: var(--ink);
-      font-size: 15px;
-      letter-spacing: .01em;
-      border-bottom: 0;
-      white-space: nowrap;
+    .back-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--accent-moss);
+      transform: translateX(-2px);
     }
 
-    .brand:hover { color: var(--red); }
-
-    .topnav {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .topnav a {
-      color: var(--ink-soft);
-      font-size: 14px;
-      line-height: 1.6;
-      border-bottom: 0;
-    }
-
-    .topnav a:hover {
-      color: var(--red);
-      border-bottom: 1px dashed rgba(199, 32, 26, .55);
-    }
-
-    /* ===== 顶部横幅 ===== */
-    .banner {
-      display: block;
-      width: 100%;
-      height: auto;
-      background: var(--red);
-    }
-
-    /* ===== 开场区 ===== */
-    .hero {
-      background: var(--cream);
-      padding: 32px 0 30px;
-      text-align: center;
-    }
-
-    .hero-kicker {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 18px;
-      margin: 0 0 8px;
-      color: var(--hero-muted);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      line-height: 1.7;
-      letter-spacing: .17em;
+    .friends-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
+      color: var(--accent-moss);
+      margin-bottom: 0.45rem;
     }
 
-    .hero-kicker-note {
-      flex: none;
-      font-size: 10.5px;
-      letter-spacing: .05em;
-      text-transform: none;
-      opacity: .8;
-      white-space: nowrap;
-    }
-
-    .hero-title {
-      margin: 0 0 14px;
-      color: var(--hero-red);
-      font-family: var(--serif);
-      font-size: clamp(30px, 5vw, 38px);
-      font-weight: 400;
-      line-height: 1.3;
-      letter-spacing: .01em;
-    }
-
-    .hero-star {
-      display: inline-block;
-      margin-left: .16em;
-      font-size: .78em;
-      line-height: 1;
-      transform: translateY(-.04em);
-    }
-
-    .hero-note {
-      display: block;
-      margin: 0;
-      color: var(--hero-red);
-      font-family: var(--kai);
-      font-size: 18px;
-      line-height: 1.6;
-      letter-spacing: .04em;
-    }
-
-    /* ===== 正文 ===== */
-    main.page {
-      padding-top: 34px;
-      padding-bottom: 10px;
-    }
-
-    main.page h2 {
-      clear: both;
-      margin: 38px 0 14px;
-      padding-left: 11px;
-      border-left: 3px solid var(--red);
-      color: var(--ink);
-      font-size: 20px;
+    .friends-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.4vw, 2.5rem);
       font-weight: 600;
-      line-height: 1.5;
-      letter-spacing: .02em;
+      color: var(--ink-title);
+      margin-bottom: 0.4rem;
     }
 
-    main.page h2:first-child { margin-top: 0; }
-
-    .section-note {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 14.5px;
-      line-height: 1.8;
+    .friends-sub {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
     }
 
-    /* ===== 拍立得卡片 ===== */
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--ink-title);
+      margin: 2.6rem 0 0.45rem;
+      padding-left: 0.75rem;
+      border-left: 3px solid var(--accent-moss);
+    }
+
+    .section-heading:first-of-type {
+      margin-top: 0;
+    }
+
+    .section-desc {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    /* Deep Forest Polaroid Cards */
     .polaroid-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 26px 20px;
-      margin: 20px 0 6px;
-      padding: 3px 7px 7px 3px;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 1.5rem 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .polaroid {
       display: flex;
       flex-direction: column;
-      margin: 0;
-      padding: 9px 9px 0;
-      background: var(--pol-paper);
-      border: 1px solid var(--pol-line);
-      border-radius: 2px;
-      box-shadow: 7px 8px 0 var(--pol-shadow);
-      transform: rotate(-1deg);
-      transition: transform .35s ease, box-shadow .35s ease;
-      color: inherit;
-      overflow-wrap: anywhere;
+      padding: 10px 10px 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      box-shadow: 5px 6px 0 rgba(158, 193, 132, 0.12);
+      transform: rotate(-0.8deg);
+      transition: transform 0.3s var(--ease-organic), box-shadow 0.3s ease, border-color 0.25s ease, background-color 0.25s ease;
+      overflow: hidden;
     }
 
-    .polaroid:nth-child(3n+2) { transform: rotate(1.1deg); }
+    .polaroid:nth-child(3n+2) { transform: rotate(0.9deg); }
+    .polaroid:nth-child(3n+3) { transform: rotate(-0.4deg); }
 
-    .polaroid:nth-child(3n+3) { transform: rotate(-.5deg); }
-
-    a.polaroid:hover,
-    a.polaroid:focus-visible {
-      transform: rotate(0) translateY(-2px);
-      box-shadow: 8px 10px 0 var(--pol-shadow-hover);
-      border: 1px solid var(--pol-line);
-      color: inherit;
+    a.polaroid:hover {
+      transform: rotate(0) translateY(-3px);
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      box-shadow: 7px 9px 0 rgba(158, 193, 132, 0.22);
     }
 
-    .polaroid.is-static { cursor: default; }
+    .polaroid.is-static {
+      cursor: default;
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0d1c15;
+    }
 
     .polaroid img {
-      display: block;
       width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
+      height: 100%;
       object-fit: cover;
-      border-radius: 1px;
-      max-height: none;
-      opacity: 1;
+      transition: transform 0.45s var(--ease-organic);
+    }
+
+    a.polaroid:hover img {
+      transform: scale(1.04);
     }
 
     .pol-caption {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 2px 12px;
-      color: var(--muted);
+      gap: 0.45rem;
+      padding: 0.75rem 0.2rem 0.85rem;
     }
-
-    .pol-text { min-width: 0; }
 
     .pol-name {
       display: block;
-      margin-bottom: 3px;
-      color: var(--ink);
-      font-size: 13.5px;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
       font-weight: 600;
-      line-height: 1.45;
-      letter-spacing: .01em;
+      color: var(--ink-title);
+      line-height: 1.35;
     }
 
     .pol-note {
       display: block;
-      color: var(--muted);
-      font-size: 10.5px;
-      line-height: 1.65;
-      letter-spacing: .02em;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-top: 0.25rem;
     }
 
     .pol-fav {
-      flex: none;
-      padding-top: 1px;
-      color: #b6a595;
-      font-size: 11px;
-      line-height: 1.4;
-      letter-spacing: .04em;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-moss);
+      flex-shrink: 0;
     }
 
-    .pol-bili { color: #fb7299; }
-
-    /* ===== 本站信息 / 申请友链 ===== */
-    .apply-card {
-      margin: 10px 0 0;
-      padding: 18px 22px 6px;
-      background: #fffdfb;
-      border: 1px solid rgba(199, 32, 26, .16);
-      border-radius: 3px;
-      overflow-wrap: anywhere;
+    /* Info & Apply Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 2.8rem;
     }
 
-    .apply-card p {
-      margin: 0 0 8px;
-      color: var(--ink-soft);
-      font-size: 14.5px;
-      line-height: 1.85;
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 1.4rem 1.6rem;
     }
 
-    /* ===== 评论 ===== */
-    .comments {
-      margin-top: 44px;
-      padding-top: 26px;
-      border-top: 1px solid var(--line-soft);
+    .info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--ink-title);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-card);
     }
 
-    /* ===== 页脚 ===== */
-    .site-footer {
-      margin-top: 64px;
-      padding: 30px 20px 32px;
-      border-top: 1px solid var(--line);
-      border-bottom: 4px solid var(--red);
-      background: var(--footer);
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.9;
-      text-align: center;
+    .info-card p {
+      font-size: 0.86rem;
+      color: var(--ink-body);
+      line-height: 1.75;
+      margin-bottom: 0.35rem;
+      word-break: break-all;
     }
 
-    .site-footer p { margin: 0 0 4px; }
-
-    .site-footer a {
-      color: var(--red-ink);
-      border-bottom: 1px dashed rgba(199, 32, 26, .45);
+    .info-card a {
+      color: var(--accent-moss);
+      border-bottom: 1px dashed rgba(158, 193, 132, 0.5);
     }
 
-    .site-footer a:hover { color: var(--red); border-bottom-style: solid; }
-
-    .sns-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin: 0 0 14px;
+    .friends-comments {
+      margin-top: 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 1.4rem 1.6rem;
+      color-scheme: dark;
     }
 
-    .sns-container a {
-      display: inline-flex;
-      color: var(--red-ink);
-      font-size: 18px;
-      line-height: 1;
-      border-bottom: 0;
-    }
-
-    .sns-container a:hover { color: var(--red); border-bottom: 0; }
-
-    .copyright { color: var(--ink); letter-spacing: .02em; }
-
-    .made { font-size: 11.5px; }
-
-    .cc { margin-top: 8px; }
-
-    .cc a {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      color: var(--red-ink);
-      font-size: 15px;
-      letter-spacing: 1px;
-      border-bottom: 0;
-    }
-
-    .cc a:hover { color: var(--red); border-bottom: 0; }
-
-    @media (max-width: 700px) {
-      .hero { padding: 26px 0 26px; }
-
-      .hero-kicker { font-size: 10px; letter-spacing: .13em; }
-
-      .hero-title { margin-bottom: 12px; }
-
-      .hero-note { font-size: 16.5px; }
-
-      main.page { padding-top: 26px; }
-
-      main.page h2 { margin-top: 30px; font-size: 18px; }
-
+    @media (max-width: 720px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
       .polaroid-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px 16px;
-        padding: 2px 4px 4px 2px;
       }
-
-      .pol-name { font-size: 12.5px; }
-
-      .apply-card { padding: 16px 18px 4px; }
-
-      .site-footer { margin-top: 52px; padding: 26px 18px 28px; }
-    }
-
-    @media (max-width: 400px) {
-      .hero-title { font-size: 27px; }
-      .topnav { gap: 14px; }
-      .topnav a { font-size: 13px; }
-      .brand { font-size: 14px; }
     }
   </style>
 </head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="/" class="nav-brand" style="opacity: 1;" data-smooth-link>
+        <img src="/assets/teahouse-logo.png" alt="热汤茶馆图标" class="nav-brand-icon" />
+        <span>热汤茶馆</span>
+      </a>
 
-<body id="top">
-  <header class="topbar">
-    <div class="page">
-      <a class="brand">热汤茶馆——概念界面</a>
-      <nav class="topnav">
-        <a href="https://blog.hotsouprealm.top/">返回首页</a>
-        <a href="https://hotsouprealm.top/">关于</a>
-        <a href="https://blog.hotsouprealm.top/archives">归档</a>
-      </nav>
+      <div class="nav-right">
+        <nav aria-label="主导航">
+          <ul class="nav-links">
+            <li><a href="/" data-smooth-link>首页</a></li>
+            <li><a href="/%E8%8C%B6%E9%A6%86%E7%9A%84%E9%A3%9F%E7%94%A8%E6%96%B9%E5%BC%8F/" data-smooth-link>关于</a></li>
+            <li><a href="/announcements/" data-smooth-link>公告板</a></li>
+            <li><a href="/categories/%E8%8C%B6%E8%AF%9D%E4%BC%9A/" data-smooth-link>茶话会</a></li>
+            <li><a href="/friends/" class="active">友链</a></li>
+            <li><a href="/old/">旧版 Claudia</a></li>
+            <li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="tone-btn" id="ambianceToggle" title="切换深林绿 / 山雾绿深浅">
+          <span class="tone-dot"></span>
+          <span id="ambianceLabel">深林绿</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <img class="banner" src="../images/banner.webp" alt="hahahotsoup 热汤茶馆" decoding="async">
-
-  <div class="hero">
-    <div class="page">
-      <div class="hero-kicker">
-        <span>friends of hahahotsoup</span>
-      </div>
-      <h1 class="hero-title">友链<span class="hero-star">★</span></h1>
-      <time class="hero-note" datetime="2025-07-29T03:54:39.593Z">愿这份友谊长存</time>
-    </div>
-  </div>
-
-  <main class="page">
-    <h2>特别鸣谢</h2>
-    <p class="section-note">此部分用于感谢帮助过热汤的人，排名不分先后</p>
-
-    <div class="polaroid-grid">
-
-      <a href="https://crkcel.com/" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://avatars.githubusercontent.com/u/140730205?v=4" alt="crkel" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">crkel</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-      <div class="polaroid is-static">
-        <img src="https://blog.hotsouprealm.top/pic/南曦.jpg" alt="南曦" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">南曦</span>
-            <span class="pol-note">感谢对本站文章的支持</span>
-          </span>
-        </span>
+  <main class="friends-main">
+    <div class="friends-shell">
+      <div class="friends-hero">
+        <a href="/" class="back-btn" data-smooth-link>← 返回热汤茶馆首页</a>
+        <div class="friends-kicker">FRIENDS OF HAHAHOTSOUP</div>
+        <h1 class="friends-title">友链 ★</h1>
+        <p class="friends-sub">谨以此页记录下热汤的好朋友们 · 愿这份友谊长存</p>
       </div>
 
-      <a href="https://space.bilibili.com/1987411833" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://blog.hotsouprealm.top/pic/能量加油站.webp" alt="能量加油站" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">能量加油站</span>
-            <span class="pol-note">bilibili官方 — 非常棒的负能量情绪帮助项目</span>
-          </span>
-          <span class="pol-fav pol-bili">bilibili</span>
-        </span>
-      </a>
+      <h2 class="section-heading">特别鸣谢</h2>
+      <p class="section-desc">此部分用于感谢帮助过热汤的人，排名不分先后</p>
 
+      <div class="polaroid-grid">
+        <a href="https://crkcel.com/" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap">
+            <img src="https://avatars.githubusercontent.com/u/140730205?v=4" alt="crkel" loading="lazy" decoding="async" />
+          </div>
+          <span class="pol-caption">
+            <span><span class="pol-name">crkel</span></span>
+            <span class="pol-fav">↗</span>
+          </span>
+        </a>
+
+        <div class="polaroid is-static">
+          <div class="polaroid-img-wrap">
+            <img src="/pic/南曦.jpg" alt="南曦" loading="lazy" decoding="async" />
+          </div>
+          <span class="pol-caption">
+            <span>
+              <span class="pol-name">南曦</span>
+              <span class="pol-note">感谢对本站文章的支持</span>
+            </span>
+          </span>
+        </div>
+
+        <a href="https://space.bilibili.com/1987411833" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap">
+            <img src="/pic/能量加油站.webp" alt="能量加油站" loading="lazy" decoding="async" />
+          </div>
+          <span class="pol-caption">
+            <span>
+              <span class="pol-name">能量加油站</span>
+              <span class="pol-note">bilibili 官方 — 非常棒的负能量情绪帮助项目</span>
+            </span>
+            <span class="pol-fav">B站</span>
+          </span>
+        </a>
+      </div>
+
+      <h2 class="section-heading">推荐链接</h2>
+      <p class="section-desc">邻山茶友与有趣的独立小站</p>
+
+      <div class="polaroid-grid">
+        <a href="https://hgo-hg.github.io/HgO-Hgs/web1.2.html" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap"><img src="/pic/HgOHg.png" alt="HgO-Hgのwebsite" loading="lazy" decoding="async" /></div>
+          <span class="pol-caption"><span><span class="pol-name">HgO-Hgのwebsite</span><span class="pol-note">作者：HgO-Hg — warning：潜在的重金属中毒风险</span></span><span class="pol-fav">↗</span></span>
+        </a>
+
+        <a href="https://re.karlbaey.top/" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap"><img src="/pic/karlbaey.jpg" alt="老卡尔的旧纸箱" loading="lazy" decoding="async" /></div>
+          <span class="pol-caption"><span><span class="pol-name">老卡尔的旧纸箱</span><span class="pol-note">作者：karlbaey — 这里存着卡尔白的过去、现在和未来</span></span><span class="pol-fav">↗</span></span>
+        </a>
+
+        <a href="https://fts427.codeberg.page/" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap"><img src="/pic/huang.ico" alt="Huang's pages" loading="lazy" decoding="async" /></div>
+          <span class="pol-caption"><span><span class="pol-name">Huang's pages</span><span class="pol-note">Huang's website</span></span><span class="pol-fav">↗</span></span>
+        </a>
+
+        <a href="https://blog.laobinghu.top/" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap"><img src="https://cdn.647382.xyz/avatar/avatar.jpg" alt="烙饼的碎碎念" loading="lazy" decoding="async" /></div>
+          <span class="pol-caption"><span><span class="pol-name">烙饼的碎碎念</span></span><span class="pol-fav">↗</span></span>
+        </a>
+
+        <a href="https://www.ginc.site" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap"><img src="https://cdn.jsdmirror.com/gh/Ginc-c/Ginc/Ginc.png" alt="今夕何夕兮" loading="lazy" decoding="async" /></div>
+          <span class="pol-caption"><span><span class="pol-name">今夕何夕兮</span><span class="pol-note">今夕何夕，三千繁华，见此良人，皆虚梦一场</span></span><span class="pol-fav">↗</span></span>
+        </a>
+
+        <a href="https://mabbs.github.io" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap"><img src="https://mabbs.github.io/favicon.ico" alt="Mayx的博客" loading="lazy" decoding="async" /></div>
+          <span class="pol-caption"><span><span class="pol-name">Mayx的博客</span><span class="pol-note">Mayx's Home Page</span></span><span class="pol-fav">↗</span></span>
+        </a>
+
+        <a href="https://www.luochancy.com" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap"><img src="https://apac-r2.luochancy.com/img/icon.png" alt="I'm Luochancy" loading="lazy" decoding="async" /></div>
+          <span class="pol-caption"><span><span class="pol-name">I'm Luochancy</span><span class="pol-note">这是个猫猫的博客喵～</span></span><span class="pol-fav">↗</span></span>
+        </a>
+
+        <a href="https://pinpe.top" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap"><img src="https://pinpe.top/head.jpg" alt="Pinpe 的云端" loading="lazy" decoding="async" /></div>
+          <span class="pol-caption"><span><span class="pol-name">Pinpe 的云端</span><span class="pol-note">一片属于自己的云朵。</span></span><span class="pol-fav">↗</span></span>
+        </a>
+
+        <a href="https://www.iczrx.cn" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap"><img src="https://q2.qlogo.cn/headimg_dl?dst_uin=1463656527&spec=640" alt="晚夜的个人博客" loading="lazy" decoding="async" /></div>
+          <span class="pol-caption"><span><span class="pol-name">晚夜的个人博客</span><span class="pol-note">做好量变的准备，促进事物的质变。</span></span><span class="pol-fav">↗</span></span>
+        </a>
+
+        <a href="https://blog.207723.xyz" class="polaroid" target="_blank" rel="noopener">
+          <div class="polaroid-img-wrap"><img src="https://blog.207723.xyz/upload/3fb15755-ad37-4262-ac7b-e7c3651fbae0.png" alt="Yuuka's Diary" loading="lazy" decoding="async" /></div>
+          <span class="pol-caption"><span><span class="pol-name">Yuuka's Diary</span></span><span class="pol-fav">↗</span></span>
+        </a>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>本站信息</h3>
+          <p>站点名称：热汤茶馆</p>
+          <p>站点描述：小茶无需长高 hotsoup自会弯腰</p>
+          <p>站点作者：hahahotsoup</p>
+          <p>作者头像：<a href="https://blog.hotsouprealm.top/images/hahahotsoup.png" target="_blank" rel="noopener">https://blog.hotsouprealm.top/images/hahahotsoup.png</a></p>
+          <p>站点地址：<a href="https://blog.hotsouprealm.top" target="_blank" rel="noopener">https://blog.hotsouprealm.top</a></p>
+        </div>
+
+        <div class="info-card">
+          <h3>申请友链</h3>
+          <p>任何人都可以在遵守要求的情况下申请本站友链。</p>
+          <p>需要提供：网站名、网站 URL、简介、站长、贵站 favicon。</p>
+          <p>通过首页社交图标获取站长联系方式。</p>
+          <p>注：通过 Giscus 评论区提交申请的请及时取消邮件订阅，避免造成打扰。</p>
+        </div>
+      </div>
+
+      <section class="friends-comments" aria-label="友链申请评论区">
+        <script
+          src="https://giscus.app/client.js"
+          data-repo="hahahotsoup/blog"
+          data-repo-id="R_kgDOOzSBAA"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOOzSBAM4Cufrm"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="transparent_dark"
+          data-lang="zh-CN"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async
+        ></script>
+      </section>
     </div>
-
-    <h2>推荐链接</h2>
-
-    <div class="polaroid-grid">
-
-      <a href="https://hgo-hg.github.io/HgO-Hgs/web1.2.html" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://blog.hotsouprealm.top/pic/HgOHg.png" alt="HgO-Hgのwebsite" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">HgO-Hgのwebsite</span>
-            <span class="pol-note">作者：HgO-Hg — warning：潜在的重金属中毒风险</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-      <a href="https://re.karlbaey.top/" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://blog.hotsouprealm.top/pic/karlbaey.jpg" alt="老卡尔的旧纸箱" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">老卡尔的旧纸箱</span>
-            <span class="pol-note">作者：karlbaey — 这里存着卡尔白的过去、现在和未来</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-      <a href="https://fts427.codeberg.page/" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://blog.hotsouprealm.top/pic/huang.ico" alt="Huang's pages" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">Huang's pages</span>
-            <span class="pol-note">Huang's website</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-      <a href="https://blog.laobinghu.top/" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://cdn.647382.xyz/avatar/avatar.jpg" alt="烙饼的碎碎念" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">烙饼的碎碎念</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-      <a href="https://www.ginc.site" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://cdn.jsdmirror.com/gh/Ginc-c/Ginc/Ginc.png" alt="今夕何夕兮" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">今夕何夕兮</span>
-            <span class="pol-note">今夕何夕，三千繁华，见此良人，皆虚梦一场</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-      <a href="https://mabbs.github.io" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://mabbs.github.io/favicon.ico" alt="Mayx的博客" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">Mayx的博客</span>
-            <span class="pol-note">Mayx's Home Page</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-      <a href="https://www.luochancy.com" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://apac-r2.luochancy.com/img/icon.png" alt="I'm Luochancy" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">I'm Luochancy</span>
-            <span class="pol-note">这是个猫猫的博客喵～</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-      <a href="https://pinpe.top" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://pinpe.top/head.jpg" alt="Pinpe 的云端" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">Pinpe 的云端</span>
-            <span class="pol-note">一片属于自己的云朵。</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-      <a href="https://www.iczrx.cn" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://q2.qlogo.cn/headimg_dl?dst_uin=1463656527&spec=640" alt="晚夜的个人博客" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">晚夜的个人博客</span>
-            <span class="pol-note">做好量变的准备，促进事物的质变。</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-      <a href="https://blog.207723.xyz" class="polaroid" target="_blank" rel="noopener">
-        <img src="https://blog.207723.xyz/upload/3fb15755-ad37-4262-ac7b-e7c3651fbae0.png" alt="Yuuka's Diary" loading="lazy" decoding="async">
-        <span class="pol-caption">
-          <span class="pol-text">
-            <span class="pol-name">Yuuka's Diary</span>
-          </span>
-          <span class="pol-fav">&#8599;</span>
-        </span>
-      </a>
-
-    </div>
-
-    <h2>本站信息</h2>
-    <div class="apply-card">
-      <p>站点名称：热汤茶馆</p>
-      <p>站点描述：小茶无需长高 hotsoup自会弯腰</p>
-      <p>站点作者：hahahotsoup</p>
-      <p>作者头像：<a href="https://blog.hotsouprealm.top/images/hahahotsoup.png" target="_blank" rel="noopener">https://blog.hotsouprealm.top/images/hahahotsoup.png</a></p>
-      <p>站点地址：<a href="https://blog.hotsouprealm.top" target="_blank" rel="noopener">https://blog.hotsouprealm.top</a></p>
-    </div>
-
-    <h2>申请友链</h2>
-    <div class="apply-card">
-      <p>任何人都可以在遵守要求的情况下申请本站友链。</p>
-      <p>需要提供：网站名、网站 URL、简介、站长、贵站 favicon。</p>
-      <p>通过底部图标获取站长信息。</p>
-      <p>注：通过giscus评论区提交申请的请及时取消邮件订阅，避免造成打扰</p>
-    </div>
-
-    <section class="comments">
-      <script src="https://giscus.app/client.js" data-repo="hahahotsoup/blog"
-        data-repo-id="R_kgDOOzSBAA" data-category="Announcements"
-        data-category-id="DIC_kwDOOzSBAM4Cufrm" data-mapping="pathname" data-strict="0"
-        data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top"
-        data-theme="light" data-lang="zh-CN" data-loading="lazy"
-        crossorigin="anonymous" async>
-      </script>
-    </section>
   </main>
 
   <footer class="site-footer">
-    <section class="sns-container">
-      <a title="github" target="_blank" rel="noopener nofollow" href="https://github.com/hahahotsoup"><i class="ri-github-line"></i></a>
-      <a title="bilibili" target="_blank" rel="noopener nofollow" href="https://space.bilibili.com/1714437150"><i class="ri-bilibili-line"></i></a>
-      <a title="twitter" target="_blank" rel="noopener nofollow" href="https://twitter.com/hahahotsoup"><i class="ri-twitter-line"></i></a>
-      <a title="email" target="_blank" rel="noopener nofollow" href="mailto:hahahotsoup@foxmail.com"><i class="ri-mail-line"></i></a>
-    </section>
-    <p class="copyright">Copyright &copy; hahahotsoup</p>
-     </footer>
-</body>
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-col footer-brand-col">
+          <img src="/assets/teahouse-logo.png" alt="热汤茶馆" class="footer-brand-logo-full" />
+        </div>
 
+        <div class="footer-col">
+          <h4>茶馆导览</h4>
+          <ul>
+            <li><a href="/" data-smooth-link>目录书目</a></li>
+            <li><a href="/announcements/" data-smooth-link>全部公告板</a></li>
+            <li><a href="/%E9%9A%90%E7%A7%81%E6%94%BF%E7%AD%96/" data-smooth-link>隐私政策</a></li>
+            <li><a href="/old/">旧版风格 (Claudia)</a></li>
+            <li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往 · 友链接力</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>馆内专栏</h4>
+          <ul>
+            <li><a href="/categories/%E7%AE%80%E6%98%8E%E5%93%B2%E5%AD%A6/" data-smooth-link>简明哲学</a></li>
+            <li><a href="/categories/%E8%8C%B6%E8%AF%9D%E4%BC%9A/" data-smooth-link>茶话会</a></li>
+            <li><a href="/lite/">极简纯文版 (/lite/)</a></li>
+            <li><a href="/atom.xml">RSS 订阅源 / Atom</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="philosophy-section">
+        <p class="philosophy-quote">
+          “ <span id="hitokoto-text">莫让自己的头脑成为别人思想的跑马场</span> ”
+        </p>
+        <div class="philosophy-sub">
+          <span id="hitokoto-from">—— 叔本华</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright © 2026 hahahotsoup · Powered by Hexo</span>
+        <span>热汤茶馆 · 用自然与耐心慢煮每一篇文字</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/teahouse.js"></script>
+</body>
 </html>

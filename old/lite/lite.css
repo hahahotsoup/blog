@@ -1,0 +1,85 @@
+/* /lite/ —— 1996 年那种网页：宋体、蓝链接、横线，没有图片和脚本。
+   只用 CSS2.1 级别的写法（float 排版、无 flex/gap/box-sizing），
+   老 IE（6 及以后）与现代浏览器走同一套规则。 */
+
+body {
+  max-width: 54em;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+  background: #fff;
+  color: #000;
+  font: 16px/1.75 "SimSun", "宋体", "Songti SC", "STSong", serif;
+}
+
+a { color: #00e; }
+a:visited { color: #551a8b; }
+
+hr { height: 1px; border: 0; margin: 14px 0; background: #999; color: #999; overflow: hidden; }
+
+h1 { font-size: 26px; line-height: 1.3; margin: 0 0 6px; }
+h2 { font-size: 17px; margin: 24px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #000; }
+h3 { font-size: 14px; margin: 14px 0 4px; color: #666; }
+
+.site { margin: 0 0 2px; letter-spacing: 2px; text-align: center; }
+.site a { color: #c00; text-decoration: none; }
+.ptitle { text-align: center; }
+.nv { margin: 0 0 8px; font-size: 14px; }
+/* 开往的标：纯 CSS 小牌子，不请求图片，老 IE 也能显示 */
+.tw { display: inline-block; padding: 0 4px; border: 1px solid #333; background: #333;
+  color: #fff; font-size: 12px; line-height: 17px; letter-spacing: 1px; text-decoration: none; }
+.tw:visited { color: #fff; }
+.tw:hover { border-color: #000; background: #000; }
+
+.promo { margin: 14px 0; padding: 8px 10px; border: 1px solid #000; text-align: center; font-size: 15px; }
+.promo span { display: block; margin-top: 2px; font-size: 12px; color: #666; }
+
+.dir { margin: 12px 0; font-size: 14px; }
+
+.s { margin: 12px 0; }
+.s input { width: 14em; padding: 2px 4px; border: 1px solid #666; background: #fff;
+  font: 14px "SimSun", "宋体", serif; }
+.s button { margin-left: 4px; padding: 2px 10px; border: 1px solid #666; background: #eee;
+  font: 14px "SimSun", "宋体", serif; cursor: pointer; }
+
+/* 列表：日期靠右用 float，不用 flex */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { padding: 2px 0; border-bottom: 1px dotted #ccc; font-size: 15px; }
+.list li .d { float: right; color: #888; font-size: 12px; }
+.list li a { text-decoration: none; }
+.list li a:hover { text-decoration: underline; }
+
+.crumb { margin: 0 0 12px; font-size: 13px; }
+.meta { margin: 0 0 10px; font-size: 13px; color: #666; }
+.imgs { margin: 14px 0; padding: 6px 10px; border: 1px dotted #999; background: #fffbe8; font-size: 14px; }
+
+.body { font-size: 16px; line-height: 1.95; word-wrap: break-word; }
+.body p { margin: 0 0 1em; }
+.body img { display: block; max-width: 100%; height: auto; margin: 10px 0; }
+.body a.im { padding: 0 2px; border-bottom: 1px dashed #999; text-decoration: none; }
+.body blockquote { margin: 1em 0; padding: 0 12px; border-left: 3px solid #ccc; color: #555; }
+.body pre { margin: 1em 0; padding: 8px 10px; overflow: auto; background: #f5f5f5; border: 1px solid #ccc;
+  font: 13px/1.6 Consolas, "Courier New", monospace; }
+.body code { font-family: Consolas, "Courier New", monospace; font-size: 14px; }
+.body pre code { font-size: 13px; }
+.body table { border-collapse: collapse; margin: 1em 0; }
+.body th, .body td { border: 1px solid #999; padding: 3px 8px; }
+.body ul, .body ol { padding-left: 1.4em; margin: 0 0 1em; }
+.body h1, .body h2, .body h3, .body h4 { margin: 1.4em 0 .5em; }
+
+/* 上下篇：两个 float 各占 48%，末尾一个清浮动块 */
+.pager { margin: 30px 0 0; font-size: 14px; overflow: hidden; }
+.pager a { display: block; width: 48%; }
+.pager .pv { float: left; }
+.pager .nx { float: right; text-align: right; }
+.pager .clr { display: block; clear: both; height: 0; line-height: 0; font-size: 0; overflow: hidden; }
+
+.ft { margin: 18px 0 0; font-size: 12px; color: #777; }
+
+/* 窄屏（老 IE 不认识 max-width 媒体查询，会忽略这一段，不影响桌面） */
+@media (max-width: 600px) {
+  body { padding: 12px 12px 32px; font-size: 15px; }
+  h1 { font-size: 22px; }
+  .pager .pv, .pager .nx { float: none; width: auto; text-align: left; margin-bottom: 6px; }
+  .list li { font-size: 14px; }
+  .s input { width: 11em; }
+}
