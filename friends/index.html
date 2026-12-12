@@ -242,7 +242,7 @@
       </a>
 
       <div class="nav-right">
-        <nav aria-label="主导航">
+        <nav class="desktop-nav" aria-label="主导航">
           <ul class="nav-links">
             <li><a href="/" data-smooth-link>首页</a></li>
             <li><a href="/%E8%8C%B6%E9%A6%86%E7%9A%84%E9%A3%9F%E7%94%A8%E6%96%B9%E5%BC%8F/" data-smooth-link>关于</a></li>
@@ -258,7 +258,25 @@
           <span class="tone-dot"></span>
           <span id="ambianceLabel">深林绿</span>
         </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="移动端导航">
+      <ul class="mobile-nav-list">
+        <li><a href="/" data-smooth-link>首页</a></li>
+        <li><a href="/%E8%8C%B6%E9%A6%86%E7%9A%84%E9%A3%9F%E7%94%A8%E6%96%B9%E5%BC%8F/" data-smooth-link>关于</a></li>
+        <li><a href="/announcements/" data-smooth-link>公告板</a></li>
+        <li><a href="/categories/%E8%8C%B6%E8%AF%9D%E4%BC%9A/" data-smooth-link>茶话会</a></li>
+        <li><a href="/friends/" class="active">友链</a></li>
+        <li><a href="/old/">旧版 Claudia</a></li>
+        <li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往 · 友链接力</a></li>
+      </ul>
     </div>
   </header>
 
@@ -361,7 +379,7 @@
         </a>
 
         <a href="https://blog.207723.xyz" class="polaroid" target="_blank" rel="noopener">
-          <div class="polaroid-img-wrap"><img src="https://blog.207723.xyz/upload/3fb15755-ad37-4262-ac7b-e7c3651fbae0.png" alt="Yuuka's Diary" loading="lazy" decoding="async" /></div>
+          <div class="polaroid-img-wrap"><img src="https://blog.207723.xyz/upload/3fb15755-ad37-4262-ac7b-e7c3651fbae0.png" alt="Yuuka's Diary" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/avatar.png';" /></div>
           <span class="pol-caption"><span><span class="pol-name">Yuuka's Diary</span></span><span class="pol-fav">↗</span></span>
         </a>
       </div>
@@ -438,7 +456,7 @@
 
       <div class="philosophy-section">
         <p class="philosophy-quote">
-          “ <span id="hitokoto-text">莫让自己的头脑成为别人思想的跑马场</span> ”
+          “<span id="hitokoto-text">莫让自己的头脑成为别人思想的跑马场</span>”
         </p>
         <div class="philosophy-sub">
           <span id="hitokoto-from">—— 叔本华</span>

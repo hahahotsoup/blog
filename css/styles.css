@@ -359,6 +359,61 @@ svg {
   background: var(--accent-moss);
 }
 
+.mobile-menu-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-body);
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-menu-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--accent-moss);
+}
+
+.mobile-nav-drawer {
+  display: none;
+  border-top: 1px solid var(--border-card);
+  background: var(--bg-page-soft);
+  padding: 0.75rem 1.25rem 1rem;
+}
+
+.mobile-nav-drawer.open {
+  display: block;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.75rem;
+}
+
+.mobile-nav-list a {
+  display: block;
+  padding: 0.48rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: var(--ink-body);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.mobile-nav-list a.active,
+.mobile-nav-list a:hover {
+  color: var(--accent-moss);
+  border-color: var(--border-hover);
+  background: var(--accent-moss-soft);
+}
+
 /* ==========================================================================
    2. Full-Bleed Borderless Panoramic Logo Masthead
    ========================================================================== */
@@ -799,12 +854,17 @@ svg {
 .lead-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--accent-amber);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   margin-bottom: 0.65rem;
+}
+
+.lead-eyebrow > span {
+  white-space: nowrap;
 }
 
 .lead-title {
@@ -1526,9 +1586,18 @@ svg {
 }
 
 @media (max-width: 760px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .nav-right {
+    gap: 0.55rem;
+  }
   .lead-post-card {
     grid-template-columns: 1fr;
-    padding: 1.5rem;
+    padding: 1.35rem;
   }
   .lead-art-panel {
     display: none;
@@ -1560,14 +1629,14 @@ svg {
 }
 
 @media (max-width: 540px) {
-  .nav-links {
-    gap: 0.8rem;
-  }
-  .nav-links a {
-    font-size: 0.81rem;
-  }
-  .tone-btn span:last-child {
+  .top-notice-more {
     display: none;
+  }
+  .ribbon-search {
+    width: 100%;
+  }
+  .ribbon-search input {
+    width: 100%;
   }
   .library-grid,
   .footer-columns {

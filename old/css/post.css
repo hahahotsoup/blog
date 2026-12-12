@@ -870,7 +870,8 @@
   .post-shell {
     grid-template-columns: minmax(0, 720px);
   }
-  .toc-aside {
+  .toc-aside,
+  .toc-edge-tab {
     display: none;
   }
 }

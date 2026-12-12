@@ -24,6 +24,14 @@ document.addEventListener("click", (e) => {
   smoothNavigate(href);
 });
 
+// Mobile nav drawer toggle
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+mobileMenuBtn?.addEventListener("click", () => {
+  const isOpen = mobileNavDrawer?.classList.toggle("open");
+  mobileMenuBtn.setAttribute("aria-expanded", String(Boolean(isOpen)));
+});
+
 // 1. Topmost Dismissible Rotating Announcement Bar (with original Claudia announcements)
 const topNoticeBanner = document.getElementById("topNoticeBanner");
 const closeNoticeBtn = document.getElementById("closeNoticeBtn");
