@@ -141,8 +141,41 @@
       transition: transform 0.45s var(--ease-organic);
     }
 
-    a.polaroid:hover img {
+    a.polaroid:hover img,
+    a.polaroid:hover .polaroid-placeholder {
       transform: scale(1.04);
+    }
+
+    .polaroid-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background: radial-gradient(circle at 30% 25%, rgba(158, 193, 132, 0.14), rgba(13, 28, 21, 0.95) 75%);
+      color: var(--accent-moss);
+      user-select: none;
+      transition: transform 0.45s var(--ease-organic);
+    }
+
+    .polaroid-placeholder-initial {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--ink-title);
+      opacity: 0.88;
+    }
+
+    .polaroid-placeholder-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
     }
 
     .pol-caption {
@@ -377,7 +410,12 @@
         </a>
 
         <a href="https://blog.207723.xyz" class="polaroid" target="_blank" rel="noopener">
-          <div class="polaroid-img-wrap"><img src="https://blog.207723.xyz/upload/3fb15755-ad37-4262-ac7b-e7c3651fbae0.png" alt="Yuuka's Diary" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/avatar.png';" /></div>
+          <div class="polaroid-img-wrap">
+            <div class="polaroid-placeholder" aria-hidden="true">
+              <span class="polaroid-placeholder-initial">Y</span>
+              <span class="polaroid-placeholder-sub">No Avatar</span>
+            </div>
+          </div>
           <span class="pol-caption"><span><span class="pol-name">Yuuka's Diary</span></span><span class="pol-fav">↗</span></span>
         </a>
       </div>
@@ -397,6 +435,7 @@
           <p>任何人都可以在遵守要求的情况下申请本站友链。</p>
           <p>需要提供：网站名、网站 URL、简介、站长、贵站 favicon。</p>
           <p>通过首页社交图标获取站长联系方式。</p>
+          <p>hahahotsoup不保证经常访问贵站并进行互动，且有权在不提前通知的情况下下架出现违规内容的页面。</p>
           <p>注：通过 Giscus 评论区提交申请的请及时取消邮件订阅，避免造成打扰。</p>
         </div>
       </div>
