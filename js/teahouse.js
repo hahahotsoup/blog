@@ -40,7 +40,7 @@ const noticeLinkEl = topNoticeBanner?.querySelector(".top-notice-link");
 
 const ORIGINAL_ANNOUNCEMENTS = [
   { text: "热汤茶馆 2026 年度总结上线啦（第 150 次提交纪念），点击查看", url: "/2026%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" },
-  { text: "里程碑！热汤茶馆在 2026-12-26 达成第 150 次提交，点击围观提交记录 ↗", url: "https://github.com/hahahotsoup/blog/commits/main/", external: true },
+  { text: "里程碑！热汤茶馆在 2026-12-26 达成第 150 次提交，点击围观提交记录 ↗", url: "https://github.com/hahahotsoup/blog/commit/5648d63e056961f1da598e949f38f0065e9ead9d", external: true },
   { text: "你知道吗？热汤茶馆在 lighthouse 的无障碍评分高达 97/100", url: "/announcements/" },
   { text: "欢迎来到热汤茶馆！", url: "/announcements/" },
   { text: "请相信，在这个世界上你并不孤单，点击前往能量加油站获取更多信息", url: "https://space.bilibili.com/1987411833", external: true },
