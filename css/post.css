@@ -621,7 +621,7 @@
   position: sticky;
   top: 84px;
   overflow: hidden;
-  transition: opacity 0.25s ease, transform 0.35s var(--ease-organic);
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-organic), visibility 0.35s;
 }
 
 .toc-inner {
@@ -634,6 +634,7 @@
   opacity: 0;
   transform: translateX(32px);
   pointer-events: none;
+  visibility: hidden;
 }
 
 .toc-head-row {
@@ -757,6 +758,12 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+}
+
+.toc-head-row + .toc-reading-tools {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .font-size-group {
@@ -944,5 +951,137 @@
   }
   .post-nav-card.next {
     text-align: left;
+  }
+}
+
+/* ==========================================================================
+   8. Editorial Zine / Annual Note Layout Helpers (.y26-*)
+   ========================================================================== */
+.y26-fig {
+  margin: 1.9rem 0 2.2rem;
+  text-align: center;
+}
+
+.y26-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border-medium);
+  box-shadow: 0 12px 32px rgba(4, 12, 8, 0.36);
+}
+
+.y26-fig figcaption {
+  margin-top: 0.72rem;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.y26-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1.8rem 0 2.2rem;
+  padding: 1.05rem 1.2rem;
+  border-top: 1px solid var(--border-card);
+  border-bottom: 1px solid var(--border-card);
+  background: rgba(158, 193, 132, 0.04);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.y26-stat-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: var(--accent-moss);
+  line-height: 1.35;
+}
+
+.y26-stat-label {
+  display: block;
+  margin-top: 0.22rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.article-prose ul.y26-ledger {
+  list-style: none;
+  padding-left: 0;
+  margin: 1.2rem 0 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.article-prose ul.y26-ledger li {
+  padding: 0.9rem 1.15rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  line-height: 1.75;
+}
+
+.y26-ledger-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.y26-badge {
+  display: inline-block;
+  padding: 0.08rem 0.56rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  background: var(--accent-moss-soft);
+  color: var(--accent-moss);
+}
+
+.y26-badge.amber {
+  background: rgba(223, 184, 116, 0.15);
+  color: var(--accent-amber);
+}
+
+.y26-badge.muted {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-muted);
+}
+
+.y26-blessing {
+  margin: 1.6rem 0 1.2rem;
+  padding: 1.45rem 1.6rem;
+  border-radius: 14px;
+  border: 1px solid rgba(158, 193, 132, 0.28);
+  background: linear-gradient(155deg, rgba(158, 193, 132, 0.08) 0%, rgba(223, 184, 116, 0.04) 100%);
+}
+
+.y26-blessing p:last-child {
+  margin-bottom: 0;
+}
+
+.y26-signoff {
+  margin-top: 1.2rem;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .y26-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 0.65rem;
+    padding: 0.9rem;
+  }
+  .y26-blessing {
+    padding: 1.15rem 1.2rem;
   }
 }

@@ -39,14 +39,15 @@ const noticeTextEl = topNoticeBanner?.querySelector(".top-notice-text");
 const noticeLinkEl = topNoticeBanner?.querySelector(".top-notice-link");
 
 const ORIGINAL_ANNOUNCEMENTS = [
-  { text: "你知道吗？热汤茶馆在 lighthouse 的无障碍评分高达 95/100", url: "/announcements/" },
+  { text: "热汤茶馆 2026 年度总结上线啦（第 150 次提交纪念），点击查看", url: "/2026%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" },
+  { text: "里程碑！热汤茶馆在 2026-12-26 达成第 150 次提交，点击围观提交记录 ↗", url: "https://github.com/hahahotsoup/blog/commits/main/", external: true },
+  { text: "你知道吗？热汤茶馆在 lighthouse 的无障碍评分高达 97/100", url: "/announcements/" },
   { text: "欢迎来到热汤茶馆！", url: "/announcements/" },
-  { text: "你知道吗 2025.8.21 这一天网站拥有了公告板", url: "/announcements/" },
   { text: "请相信，在这个世界上你并不孤单，点击前往能量加油站获取更多信息", url: "https://space.bilibili.com/1987411833", external: true },
   { text: "热汤茶馆支持 RSS，点击前往获取订阅链接 →", url: "/atom.xml" },
   { text: "点击进入网站的留言板，留下你最想说的话", url: "/%E7%95%99%E8%A8%80%E6%9D%BF/" },
   { text: "你说得对，但是茶馆文章的总字数在 2025-9-13 突破 1w 啦", url: "/announcements/" },
-  { text: "点击此处，查看茶馆 2025 年的年度总结", url: "/%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93&%E5%8F%91%E5%B8%83%E4%BC%9A/" }
+  { text: "你知道吗 2025.8.21 这一天网站拥有了公告板", url: "/announcements/" }
 ];
 
 try {
@@ -254,15 +255,27 @@ tocCollapseBtn?.addEventListener("click", () => setTocFolded(true));
 tocExpandTab?.addEventListener("click", () => setTocFolded(false));
 
 const articleProse = document.getElementById("articleProse");
-document.querySelectorAll("[data-prose-size]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const size = btn.dataset.proseSize;
-    articleProse?.setAttribute("data-size", size);
-    document.querySelectorAll("[data-prose-size]").forEach((b) => {
-      b.classList.toggle("active", b.dataset.proseSize === size);
-    });
+function applyProseSize(size, save = true) {
+  const normalized = ["sm", "md", "lg"].includes(size) ? size : "md";
+  articleProse?.setAttribute("data-size", normalized);
+  document.querySelectorAll("[data-prose-size]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.proseSize === normalized);
   });
+  if (save) {
+    try {
+      localStorage.setItem("teahouse_prose_size", normalized);
+    } catch {}
+  }
+}
+
+document.querySelectorAll("[data-prose-size]").forEach((btn) => {
+  btn.addEventListener("click", () => applyProseSize(btn.dataset.proseSize, true));
 });
+
+try {
+  const savedSize = localStorage.getItem("teahouse_prose_size");
+  if (savedSize && articleProse) applyProseSize(savedSize, false);
+} catch {}
 
 const widthRange = document.getElementById("widthRange");
 const widthValueBtn = document.getElementById("widthValueBtn");
